@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skywatch Weather</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page">
+    <section class="hero" id="greeting-hero">
+        <p class="hero-eyebrow" id="greeting-date"></p>
+        <h1 class="hero-greeting" id="greeting-text">Hello</h1>
+        <p class="hero-sub" id="greeting-sub"></p>
+    </section>
+    <section class="panel">
+        <h1>Skywatch Weather</h1>
+        <p>This is a temporary Thymeleaf placeholder for the frontend team.</p>
+        <p>Signed in as <strong sec:authentication="name">user@example.com</strong>.</p>
+
+        <form method="post" th:action="@{/logout}">
+            <button type="submit">Log out</button>
+        </form>
+
+        <form method="post" th:action="@{/locations}" class="location-form">
+            <label>
+                City
+                <input name="city" required maxlength="120" placeholder="Lagos">
+            </label>
+            <label>
+                Country code
+                <input name="countryCode" minlength="2" maxlength="2" placeholder="NG">
+            </label>
+            <button type="submit">Save location</button>
+        </form>
+
+        <h2>Saved locations</h2>
+        <ul>
+            <li th:each="location : ${locations}">
+                <span th:text="${location.city}">City</span>
+                <span th:if="${location.countryCode}" th:text="'(' + ${location.countryCode} + ')'">(NG)</span>
+            </li>
+        </ul>
+    </section>
+</main>
+<script th:inline="none">
+    (function () {
+        var hour = new Date().getHours();
+        var hero = document.getElementById('greeting-hero');
+        var greetingEl = document.getElementById('greeting-text');
+        var subEl = document.getElementById('greeting-sub');
+        var dateEl = document.getElementById('greeting-date');
+
+        var theme, greeting, sub;
+        if (hour >= 5 && hour < 12) {
+            theme = 'time-morning';
+            greeting = 'Good Morning';
+            sub = 'Here is how the sky looks where you are.';
+        } else if (hour >= 12 && hour < 17) {
+            theme = 'time-afternoon';
+            greeting = 'Good Afternoon';
+            sub = 'A clear check-in on today\u2019s conditions.';
+        } else if (hour >= 17 && hour < 21) {
+            theme = 'time-evening';
+            greeting = 'Good Evening';
+            sub = 'Wind down with tonight\u2019s forecast.';
+        } else {
+            theme = 'time-night';
+            greeting = 'Good Night';
+            sub = 'Quiet skies for the hours ahead.';
+        }
+
+        hero.classList.add(theme);
+        greetingEl.textContent = greeting;
+        subEl.textContent = sub;
+        dateEl.textContent = new Date().toLocaleDateString(undefined, {
+            weekday: 'long', month: 'long', day: 'numeric'
+        });
+    })();
+</script>
+</body>
+</html>
